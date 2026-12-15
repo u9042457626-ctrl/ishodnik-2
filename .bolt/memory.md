@@ -15,9 +15,10 @@
 ## Visual design & UX direction
 
 - Palette (anxiety theme): light-blue bg #EDF3F7, white sections, buttons/accents #54758B, body text #293D4B, final block #304B60. Previous theme was lavender.
+- Logo: recolored via CSS filter to accent #54758B in header and footer; underlying image file untouched. Logo recoloring is part of theme swaps too (previous swap initially left stale lavender-green filter — catch this in future swaps).
 - Photography: stock images matching theme (anxiety topic currently: woman at window, online consultation on laptop, calming nature shot in final block).
 - Preserve template's structure, font sizes, card/button dimensions, and mobile adaptation exactly across theme swaps.
-- Mobile UX: sticky bottom action bar («Записаться на консультацию», «Написать в MAX») — hidden at top, smooth scroll-triggered reveal upon reaching the «Узнаёте себя?» section. This behavior survived the theme swap and must be preserved.
+- Mobile UX: sticky bottom action bar («Записаться на консультацию», «Написать в MAX») — hidden at top, smooth scroll-triggered reveal upon reaching the «Узнаёте себя?» section. Must be preserved.
 
 ## Decisions, constraints & rationale
 
@@ -29,4 +30,5 @@
 
 - Unknown: whether Supabase credentials point to the intended instance/data; where form submissions land.
 - Booking currently via CTA + MAX messenger; no online scheduling system inferred.
+- Open: whether the current logo tint (#54758B filter) is visually acceptable — user asked to verify and adjust if too dark/pale.
 - Assumption: user will continue supplying TZ-style copy blocks for future theme variants; palette/copy per-TZ rather than a global design system.
