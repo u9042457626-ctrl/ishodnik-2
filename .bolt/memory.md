@@ -2,8 +2,8 @@
 
 ## Product intent & audience
 
-- Vite + React landing page, imported project; user wants it running in Preview exactly as-is.
-- Project is a Supabase-backed landing; specific product purpose, features, and audience still not inferred.
+- Vite + React landing page (imported project), Supabase-backed.
+- Landing includes a consultation booking flow; secondary screen/section titled «Узнаёте себя?». Audience likely prospective clients booking consultations (via a "Записаться на консультацию" CTA and MAX messenger).
 
 ## Brand personality & voice
 
@@ -11,18 +11,19 @@
 
 ## Visual design & UX direction
 
-- No design details observed; user constraint: preserve existing design, copy, structure, and functionality unchanged.
+- Mobile UX pattern: sticky bottom action bar with buttons «Записаться на консультацию» and «Написать в MAX»; desired behavior — hidden at top of page, smoothly appears only after scrolling down to the «Узнаёте себя?» section (scroll-triggered reveal, not always-visible).
+- Constraint: preserve existing design, copy, structure, and functionality otherwise unchanged.
 
 ## Decisions, constraints & rationale
 
-- Supabase requires env vars (URL and key); values live in `.env` — never store actual key values in memory.
-- Root cause of `supabaseUrl is required`: dev server started before `.env` was available in the environment; `.env` file itself is valid (no hidden characters/line-ending issues), Supabase instance reachable.
-- Fix applied: touched/updated `.env` to trigger automatic dev server restart so env vars are picked up — no code changes.
-- Constraint from user: no modifications to source code, design, texts, or functionality; report causes instead of fixing silently.
-- Build and typecheck pass; browser diagnostics clean after fix; Supabase connection confirmed working.
+- Supabase requires env vars (URL and key); values live in `.env` — never store actual key/token values in memory.
+- Past issue: `supabaseUrl is required` — dev server started before `.env` was available; fixed by touching `.env` to trigger dev server restart (no code changes). Connection since confirmed working.
+- User constraint: no modifications to source code, design, texts, or functionality without reporting causes; report before fixing silently.
+- Sticky mobile bottom bar refactored from always-visible to scroll-triggered: appears only after scroll reaches the «Узнаёте себя?» section, with smooth transition. No other design/copy changes.
+- Build and typecheck pass; browser diagnostics clean.
 
 ## Open questions & assumptions
 
-- Assumption: env-triggered restart fully resolves the error — awaiting user confirmation after preview reload.
+- Assumption: scroll-trigger logic (threshold = «Узнаёте себя?» section) matches the user's intent — awaiting user confirmation on mobile preview.
 - Unknown: whether Supabase credentials point to the correct intended instance/data.
-- Unknown: project's actual purpose, content, and brand — infer in later turns from code/usage.
+- Unknown: full project purpose, brand voice, and broader design system — infer in later turns.
