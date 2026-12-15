@@ -2,28 +2,31 @@
 
 ## Product intent & audience
 
-- Vite + React landing page (imported project), Supabase-backed.
-- Landing includes a consultation booking flow; secondary screen/section titled «Узнаёте себя?». Audience likely prospective clients booking consultations (via a "Записаться на консультацию" CTA and MAX messenger).
+- Vite + React landing, Supabase-backed. Template «Психолог после измены» was cloned into «Психолог при тревоге» via user TZ (tech spec).
+- Single-page consultation landing with booking flow («Записаться на консультацию» CTA + MAX messenger); audience — prospective clients seeking help with anxiety, booking online consultations (60 мин, 1500 ₽).
+- TZ pattern: reuse existing landing structure, swap semantic copy, colors, photos. This is the second such adaptation — expect similar future requests.
+- Landing sections (current): hero, «Узнаёте себя?», «Почему так трудно…», «Чем поможет психолог?», «Как проходит консультация?» (4 steps), «Пространство психологии», «Стоимость», «Как записаться» (3 steps), заключительный блок.
 
 ## Brand personality & voice
 
-- Not yet inferred.
+- Calm, empathetic, supportive; speaks directly to the reader («вы»), names feelings without judgment. Short reassurance line closes the «Узнаёте себя?» block.
+- Tone mirrored from template; copy is fully user-supplied in each TZ — do not rewrite semantics, only transpose.
 
 ## Visual design & UX direction
 
-- Mobile UX pattern: sticky bottom action bar with buttons «Записаться на консультацию» and «Написать в MAX»; desired behavior — hidden at top of page, smoothly appears only after scrolling down to the «Узнаёте себя?» section (scroll-triggered reveal, not always-visible).
-- Constraint: preserve existing design, copy, structure, and functionality otherwise unchanged.
+- Palette (anxiety theme): light-blue bg #EDF3F7, white sections, buttons/accents #54758B, body text #293D4B, final block #304B60. Previous theme was lavender.
+- Photography: stock images matching theme (anxiety topic currently: woman at window, online consultation on laptop, calming nature shot in final block).
+- Preserve template's structure, font sizes, card/button dimensions, and mobile adaptation exactly across theme swaps.
+- Mobile UX: sticky bottom action bar («Записаться на консультацию», «Написать в MAX») — hidden at top, smooth scroll-triggered reveal upon reaching the «Узнаёте себя?» section. This behavior survived the theme swap and must be preserved.
 
 ## Decisions, constraints & rationale
 
-- Supabase requires env vars (URL and key); values live in `.env` — never store actual key/token values in memory.
-- Past issue: `supabaseUrl is required` — dev server started before `.env` was available; fixed by touching `.env` to trigger dev server restart (no code changes). Connection since confirmed working.
-- User constraint: no modifications to source code, design, texts, or functionality without reporting causes; report before fixing silently.
-- Sticky mobile bottom bar refactored from always-visible to scroll-triggered: appears only after scroll reaches the «Узнаёте себя?» section, with smooth transition. No other design/copy changes.
-- Build and typecheck pass; browser diagnostics clean.
+- TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos. Constraint (per prior instructions): never alter code/design/text without reporting causes; report before fixing silently.
+- Supabase requires env vars (URL, key) in `.env` — never store actual credentials in memory. Past issue: `supabaseUrl is required` when dev server started before `.env` existed; fixed by touching `.env` to restart server. Connection since confirmed working.
+- Build and typecheck pass after the anxiety-theme swap; browser diagnostics clean.
 
 ## Open questions & assumptions
 
-- Assumption: scroll-trigger logic (threshold = «Узнаёте себя?» section) matches the user's intent — awaiting user confirmation on mobile preview.
-- Unknown: whether Supabase credentials point to the correct intended instance/data.
-- Unknown: full project purpose, brand voice, and broader design system — infer in later turns.
+- Unknown: whether Supabase credentials point to the intended instance/data; where form submissions land.
+- Booking currently via CTA + MAX messenger; no online scheduling system inferred.
+- Assumption: user will continue supplying TZ-style copy blocks for future theme variants; palette/copy per-TZ rather than a global design system.
