@@ -19,19 +19,21 @@
 - Photography: theme-matched stock (anxiety topic: woman at window, online consultation on laptop, calming nature in final block).
 - Preserve template's structure, font sizes, card/button dimensions, and mobile adaptation exactly across swaps.
 - Mobile UX: sticky bottom action bar («Записаться на консультацию», «Написать в MAX») — hidden at top, scroll-triggered reveal at «Узнаёте себя?». Must be preserved.
+- OG/social meta: fixed to theme — og title «Психолог при тревоге — онлайн | Пространство психологии», anxiety-topic description, logo as preview image. For future theme swaps, OG tags must be updated too (stale template text surfaced via Telegram link previews). Offer pending: dedicated large og:image (e.g. hero photo) instead of small square logo.
 
 ## Decisions, constraints & rationale
 
-- TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos. Never alter code/design/text without reporting causes first — no silent fixes.
+- TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos, meta tags. Never alter code/design/text without reporting causes first — no silent fixes.
 - Supabase requires env vars (URL, key) in `.env` — never store actual credentials in memory. Past issue: `supabaseUrl is required` when dev server started before `.env` existed; fixed by touching `.env` to restart server.
 - Lead flow: form submit → saved to DB + Supabase edge function sends Telegram notification with fields: имя, телефон, способ связи, комментарий, дата/время (Москва), страница.
-- Telegram notification format is fixed per user spec: emoji-headed blocks (🔔 Новая заявка / 📍 Источник / 👤 Имя / 📱 Телефон / 💬 Способ связи / 📝 Комментарий / 📅 Дата и время / 🔗 Страница). Source string (corrected by user): «6 Психолог при тревоге лендинг» — edge function updated and redeployed with this value. Numbered prefix scheme: sibling template uses «4 Психолог после измены лендинг»; user corrections to source numbering override earlier stated values. Page field: https://prostranstvo-trevoga.bolt.host.
-- Secrets handling: user has previously exposed `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` values in chat — never store or repeat them; route all secrets through Bolt Secrets UI (database icon → Secrets) only; advise revoking exposed bot tokens via @BotFather.
-- Never accept or persist secret values from chat into memory or project files.
+- Telegram notification format is fixed per user spec: emoji-headed blocks (🔔 Новая заявка / 📍 Источник / 👤 Имя / 📱 Телефон / 💬 Способ связи / 📝 Комментарий / 📅 Дата и время / 🔗 Страница). Source string: «6 Психолог при тревоге лендинг» (sibling uses «4 Психолог после измены лендинг»); user corrections to source numbering override earlier stated values. Page field: https://prostranstvo-trevoga.bolt.host.
+- Secrets handling: secrets were previously exposed in chat — never store or repeat them; route all secrets through Bolt Secrets UI only; exposed bot tokens should be revoked via @BotFather.
+- Telegram caches link previews; stale previews can be reset via @webpagebot → /update with the URL.
 
 ## Open questions & assumptions
 
-- Pending: user must add `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` via Bolt Secrets, then send a test form submission to verify end-to-end delivery through the redeployed edge function (source now «6 …»).
+- Pending: verify Telegram link preview now shows new title/description/logo (may require @webpagebot cache reset); user may request a dedicated large og:image.
+- Pending: user must add `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` via Bolt Secrets, then send a test form submission to verify end-to-end delivery through the redeployed edge function.
 - Pending: whether the exposed bot token was revoked via @BotFather; if so, new token must be added to Secrets.
 - Unknown: whether Supabase credentials point to the intended instance; where form submissions land.
 - Booking currently via CTA + MAX messenger + form → Telegram; no online scheduling system inferred.
