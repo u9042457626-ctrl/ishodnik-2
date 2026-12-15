@@ -2,8 +2,8 @@
 
 ## Product intent & audience
 
-- Imported project (framework: Vite + React) that the user wants to run in Preview as-is, without changing code, design, or functionality.
-- Product intent not yet inferred beyond "run existing project"; audience unknown.
+- Vite + React landing page, imported project; user wants it running in Preview exactly as-is.
+- Project is a Supabase-backed landing; specific product purpose, features, and audience still not inferred.
 
 ## Brand personality & voice
 
@@ -11,18 +11,18 @@
 
 ## Visual design & UX direction
 
-- No design details observed yet; user explicitly wants design preserved unchanged.
+- No design details observed; user constraint: preserve existing design, copy, structure, and functionality unchanged.
 
 ## Decisions, constraints & rationale
 
-- Supabase-backed app: requires env variables for Supabase URL and key; values are present in `.env` (do not store actual key values).
-- Runtime error `supabaseUrl is required` at page load diagnosed as environment issue: dev server apparently started before env vars were loaded; not a code defect.
-- Build (`vite build`) and typecheck both pass — codebase is healthy.
-- Constraint from user: no modifications to source code, design, or functionality; report causes instead of fixing silently.
-- Resolution path chosen: restart preview / reload page so env vars are picked up.
+- Supabase requires env vars (URL and key); values live in `.env` — never store actual key values in memory.
+- Root cause of `supabaseUrl is required`: dev server started before `.env` was available in the environment; `.env` file itself is valid (no hidden characters/line-ending issues), Supabase instance reachable.
+- Fix applied: touched/updated `.env` to trigger automatic dev server restart so env vars are picked up — no code changes.
+- Constraint from user: no modifications to source code, design, texts, or functionality; report causes instead of fixing silently.
+- Build and typecheck pass; browser diagnostics clean after fix; Supabase connection confirmed working.
 
 ## Open questions & assumptions
 
-- Assumption: restarting the preview resolves the `supabaseUrl is required` error — unconfirmed; awaiting user's retest.
-- Unknown: whether Supabase credentials are valid/reach a reachable instance once loaded.
-- Unknown: project's actual purpose, features, and brand — infer in later turns from code/usage.
+- Assumption: env-triggered restart fully resolves the error — awaiting user confirmation after preview reload.
+- Unknown: whether Supabase credentials point to the correct intended instance/data.
+- Unknown: project's actual purpose, content, and brand — infer in later turns from code/usage.
