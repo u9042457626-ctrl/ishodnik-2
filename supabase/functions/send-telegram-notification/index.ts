@@ -18,7 +18,7 @@ const contactMethodLabels: Record<NotificationPayload['contactMethod'], string> 
   call: 'Звонок',
 };
 
-const LEAD_SOURCE = '5 Психолог при тревоге лендинг';
+const LEAD_SOURCE = '6 Психолог при тревоге лендинг';
 const LEAD_PAGE_URL = 'https://prostranstvo-trevoga.bolt.host';
 
 const MONTH_NAMES = [
