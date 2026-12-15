@@ -20,49 +20,50 @@ type ContactFormData = {
   comment: string;
 };
 
-const heroImage = '/Задумчивыи_взгляд_у_окна_в_дождь_(1).png';
+const heroImage =
+  'https://images.pexels.com/photos/7278930/pexels-photo-7278930.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
 const spaceImage =
-  'https://images.pexels.com/photos/10496905/pexels-photo-10496905.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
+  'https://images.pexels.com/photos/4492127/pexels-photo-4492127.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
 const closingImage =
-  'https://images.pexels.com/photos/5790917/pexels-photo-5790917.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
+  'https://images.pexels.com/photos/17867915/pexels-photo-17867915.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200';
 
 const telegramUrl = 'https://t.me/prostranstvo_psihologii';
 const maxUrl = 'https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE';
 
 const painPoints = [
-  'Постоянно прокручиваете в голове мысли об измене',
-  'Не можете снова доверять партнёру',
-  'Не знаете, простить измену или уйти',
-  'Испытываете обиду, злость и душевную боль',
-  'Сомневаетесь в себе и своей привлекательности',
-  'Не представляете, как жить дальше',
+  'Постоянно переживаете о том, что ещё не произошло',
+  'Прокручиваете в голове возможные негативные сценарии',
+  'Не можете уснуть из-за потока мыслей',
+  'Беспокоитесь за себя и своих близких',
+  'Не можете расслабиться даже во время отдыха',
+  'Чувствуете внутреннее напряжение без очевидной причины',
 ];
 
 const supportPoints = [
-  'Справиться с душевной болью и тревогой',
-  'Разобраться в своих чувствах и переживаниях',
-  'Понять, почему так трудно отпустить произошедшего',
-  'Справиться с обидой и навязчивыми мыслями',
-  'Восстановить самооценку и уверенность в себе',
-  'Понять, как жить дальше — вместе или отдельно',
+  'Разобраться в причинах вашей тревоги',
+  'Понять, почему тревожные мысли постоянно возвращаются',
+  'Научиться справляться с навязчивым беспокойством',
+  'Снизить внутреннее напряжение',
+  'Научиться справляться с неопределённостью',
+  'Постепенно возвращать ощущение спокойствия и уверенности',
 ];
 
 const steps = [
   {
-    title: 'Рассказываете о ситуации',
-    text: 'Вы рассказываете о том, что произошло и что вас сейчас беспокоит.',
+    title: 'Рассказываете о своём состоянии',
+    text: 'Вы рассказываете о том, что вас беспокоит, какие мысли и переживания не дают вам покоя.',
   },
   {
     title: 'Разбираетесь в причинах',
-    text: 'Вместе с психологом разбираетесь в своих чувствах и переживаниях.',
+    text: 'Вместе с психологом исследуете, что вызывает и поддерживает вашу тревогу.',
   },
   {
     title: 'Определяете, что мешает',
-    text: 'Определяете, что мешает справиться с болью и двигаться дальше.',
+    text: 'Разбираетесь, какие мысли, страхи и привычные реакции усиливают беспокойство.',
   },
   {
     title: 'Намечаете шаги',
-    text: 'Намечаете дальнейшие шаги для эмоционального восстановления.',
+    text: 'Определяете дальнейшие шаги, которые помогут вам справляться с тревогой в повседневной жизни.',
   },
 ];
 
@@ -75,7 +76,7 @@ const bookingSteps = [
   {
     number: '02',
     title: 'Выберите время',
-    text: 'Мы согласуем день и время онлайн-встречи, подходящие вашему ритму.',
+    text: 'Мы согласуем с вами дату и время онлайн-консультации.',
   },
   {
     number: '03',
@@ -196,7 +197,7 @@ function ContactForm({ onClose, onSubmitted }: { onClose: () => void; onSubmitte
         </button>
         <p className="eyebrow">Онлайн-консультация</p>
         <h2 id="contact-form-title">Запись на консультацию</h2>
-        <p className="modal-intro">Оставьте заявку — мы свяжемся с вами и подберём удобное время. Стоимость первой консультации — <strong>1 500 ₽</strong>, 60 минут, онлайн.</p>
+        <p className="modal-intro">Оставьте заявку — мы свяжемся с вами и подберём удобное время. Стоимость первой консультации — <strong>1500 ₽</strong>, 60 минут, онлайн.</p>
         <form onSubmit={handleSubmit}>
           <fieldset className="contact-fieldset">
             <legend>Как с вами связаться?</legend>
@@ -302,20 +303,20 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           <div className="hero-orb hero-orb-right" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <h1>Психолог после измены <span>— онлайн</span></h1>
+              <h1>Психолог при тревоге <span>— онлайн</span></h1>
               <p className="hero-lead">
-                Поможем справиться с болью предательства, разобраться в своих чувствах и понять, как жить дальше.
+                Поможем разобраться в причинах тревоги, справляться с беспокойством и тревожными мыслями, постепенно возвращать ощущение спокойствия.
               </p>
               <ul className="hero-list">
-                <li><Check size={15} /> Онлайн · 60 минут</li>
-                <li><Check size={15} /> Стоимость консультации — 1 500 ₽</li>
-                <li><Check size={15} /> Не почувствуете пользы — вернём деньги</li>
+                <li><Check size={15} /> Онлайн — 60 минут</li>
+                <li><Check size={15} /> Стоимость консультации — 1500 ₽</li>
+                <li><Check size={15} /> Индивидуальный подход к вашей ситуации</li>
               </ul>
               <BookingButton onOpen={openForm} />
             </div>
             <div className="hero-visual">
               <div className="image-frame hero-frame">
-                <img src={heroImage} alt="Женщина задумалась у окна" />
+                <img src={heroImage} alt="Женщина тревожно смотрит в окно" />
               </div>
               <div className="image-note">
                 <span className="note-dot" />
@@ -329,7 +330,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           <div className="shell narrow-shell">
             <div className="section-heading centered">
               <h2>Узнаёте себя?</h2>
-              <p>Даже если внешне всё продолжается как обычно, внутри может быть очень много боли, вопросов и одиночества.</p>
+              <p>Даже когда в жизни всё относительно спокойно, внутри может сохраняться ощущение, что вот-вот случится что-то плохое.</p>
             </div>
             <div className="pain-grid">
               {painPoints.map((point, index) => (
@@ -339,18 +340,19 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
                 </div>
               ))}
             </div>
-            <p className="section-footnote">Даже если измена произошла давно, боль и переживания могут сохраняться долгое время.</p>
+            <p className="section-footnote">Вы понимаете, что многие ваши опасения могут не оправдаться, но от этого тревожиться меньше не получается.</p>
           </div>
         </section>
 
         <section className="section section-soft reason-section" id="pochemu-tyazhelo">
           <div className="shell narrow-shell text-shell">
-            <h2>Почему после измены так тяжело?</h2>
+            <h2>Почему так трудно справиться с тревогой?</h2>
             <div className="reason-copy">
-              <p>Измена разрушает не только доверие к близкому человеку, но и привычное ощущение безопасности в отношениях.</p>
-              <p>Вы можете снова и снова возвращаться мыслями к произошедшему, искать причины измены и сомневаться в себе.</p>
-              <p>Особенно трудно, когда не понимаешь, стоит ли сохранять отношения или пора отпустить их.</p>
-              <p>Иногда самостоятельно справиться с этими переживаниями бывает трудно.</p>
+              <p>Когда мы тревожимся, то пытаемся заранее предусмотреть всё, что может пойти не так.</p>
+              <p>Кажется, что если обдумать все возможные варианты, можно избежать неприятностей и почувствовать себя спокойнее.</p>
+              <p>Но вместо спокойствия появляются новые вопросы, сомнения и страхи.</p>
+              <p>Даже когда один повод для беспокойства исчезает, на его месте может возникнуть другой.</p>
+              <p>Иногда самостоятельно разобраться в причинах этого состояния бывает трудно.</p>
             </div>
           </div>
         </section>
@@ -394,20 +396,20 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section section-white about-section" id="prostranstvo">
           <div className="shell about-grid">
             <div className="image-frame about-frame">
-              <img src={spaceImage} alt="Спокойное пространство для разговора" />
+              <img src={spaceImage} alt="Онлайн-консультация с психологом на ноутбуке" />
               <div className="frame-caption"><span /> онлайн-консультации из любой точки</div>
             </div>
             <div className="about-copy">
               <h2>Пространство<br />психологии</h2>
-              <p>Мы помогаем людям получать психологическую поддержку, когда в жизни происходят сложные события.</p>
-              <p>Вы можете открыто говорить о своих чувствах и переживаниях без страха осуждения.</p>
+              <p>Мы помогаем людям получать психологическую поддержку, когда становится трудно самостоятельно справляться со своими переживаниями.</p>
+              <p>Здесь вы можете открыто говорить о своих страхах, мыслях и чувствах, не боясь осуждения.</p>
               <p className="about-important-title">Что важно в нашей работе</p>
               <ul className="about-list">
                 <li>Индивидуальный подбор психолога под вашу ситуацию.</li>
                 <li>Конфиденциальность консультаций.</li>
                 <li>Бережное отношение без осуждения.</li>
                 <li>Профессиональная психологическая помощь.</li>
-                <li>Вы можете начать с разговора о том, что чувствуете сейчас.</li>
+                <li>Уважение к вашим чувствам и переживаниям.</li>
               </ul>
             </div>
           </div>
@@ -416,7 +418,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         <section className="section price-section section-lavender-strong" id="stoimost">
           <div className="shell price-layout">
             <div className="price-card">
-              <div className="price">1 500 <span>₽</span></div>
+              <div className="price">1500 <span>₽</span></div>
               <p className="price-description">Индивидуальная онлайн-консультация<br />с психологом</p>
               <div className="price-divider" />
               <div className="price-details">
@@ -453,12 +455,12 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
           <div className="closing-orb" />
           <div className="shell closing-grid">
             <div className="closing-copy">
-              <h2>Необязательно<br />переживать измену<br />в одиночку</h2>
-              <p>Если вам трудно справиться с болью предательства, восстановить доверие или понять, как жить дальше, вы можете обратиться за профессиональной психологической поддержкой.</p>
+              <h2>Необязательно<br />жить в постоянной тревоге</h2>
+              <p>Если вы устали постоянно беспокоиться, прокручивать в голове тревожные мысли и ждать, что случится что-то плохое, вы можете обратиться за профессиональной психологической поддержкой.</p>
               <button className="button button-light" type="button" onClick={openForm}>Записаться на консультацию <ArrowRight size={16} /></button>
             </div>
             <div className="image-frame closing-frame">
-              <img src={closingImage} alt="Спокойная прогулка в осеннем парке" />
+              <img src={closingImage} alt="Женщина со спокойствием на фоне природы" />
             </div>
           </div>
         </section>
