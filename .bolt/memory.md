@@ -25,10 +25,13 @@
 - TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos. Constraint (per prior instructions): never alter code/design/text without reporting causes; report before fixing silently.
 - Supabase requires env vars (URL, key) in `.env` — never store actual credentials in memory. Past issue: `supabaseUrl is required` when dev server started before `.env` existed; fixed by touching `.env` to restart server. Connection since confirmed working.
 - Build and typecheck pass after the anxiety-theme swap; browser diagnostics clean.
+- Lead notifications: on form submit, the lead is saved to DB and a Supabase edge function sends a Telegram message (name, phone, contact method, comment, date, source «Психолог при тревоге лендинг»). Function deployed and updated for the current site; delivery gated on secrets.
+- Telegram secrets (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) must be added by the user via Bolt Secrets — never store their values in memory or code. User was given setup steps (BotFather + chat ID) and asked to send a test lead for verification.
 
 ## Open questions & assumptions
 
+- Pending: user must add Telegram secrets and send a test form submission; delivery of notifications not yet verified end-to-end.
 - Unknown: whether Supabase credentials point to the intended instance/data; where form submissions land.
-- Booking currently via CTA + MAX messenger; no online scheduling system inferred.
+- Booking currently via CTA + MAX messenger + form → Telegram; no online scheduling system inferred.
 - Open: whether the current logo tint (#54758B filter) is visually acceptable — user asked to verify and adjust if too dark/pale.
 - Assumption: user will continue supplying TZ-style copy blocks for future theme variants; palette/copy per-TZ rather than a global design system.
