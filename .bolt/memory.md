@@ -22,15 +22,16 @@
 
 ## Decisions, constraints & rationale
 
-- TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos. Constraint (per prior instructions): never alter code/design/text without reporting causes; report before fixing silently.
-- Supabase requires env vars (URL, key) in `.env` — never store actual credentials in memory. Past issue: `supabaseUrl is required` when dev server started before `.env` existed; fixed by touching `.env` to restart server. Connection since confirmed working.
-- Build and typecheck pass after the anxiety-theme swap; browser diagnostics clean.
-- Lead notifications: on form submit, the lead is saved to DB and a Supabase edge function sends a Telegram message (name, phone, contact method, comment, date, source «Психолог при тревоге лендинг»). Function deployed and updated for the current site; delivery gated on secrets.
-- Telegram secrets (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) must be added by the user via Bolt Secrets — never store their values in memory or code. User was given setup steps (BotFather + chat ID) and asked to send a test lead for verification.
+- TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos. Constraint: never alter code/design/text without reporting causes; report before fixing silently.
+- Supabase requires env vars (URL, key) in `.env` — never store actual credentials in memory. Past issue: `supabaseUrl is required` when dev server started before `.env` existed; fixed by touching `.env` to restart server.
+- Lead notifications: on form submit, the lead is saved to DB and a Supabase edge function sends a Telegram message (name, phone, contact method, comment, date, source «Психолог при тревоге лендинг»).
+- Telegram notification setup: user supplied `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` values directly in chat. Values were verified working via a direct Telegram API test message (delivered from bot @bookingprostranstvo_bot), but must never be stored in memory, code, or files. There is no programmatic access to Bolt Secrets — the user must add the secrets themselves via Bolt UI (database icon → Secrets). User was also advised to revoke/reissue the bot token via @BotFather since it was exposed in chat.
+- Never accept or persist secret values from chat into memory or project files; route all secrets through the Secrets mechanism only.
 
 ## Open questions & assumptions
 
-- Pending: user must add Telegram secrets and send a test form submission; delivery of notifications not yet verified end-to-end.
+- Pending: user must add `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` via Bolt Secrets and confirm; then send a test form submission to verify end-to-end delivery through the deployed edge function.
+- Pending: user to decide whether to revoke the exposed bot token via @BotFather; if revoked, new token must be re-added to Secrets.
 - Unknown: whether Supabase credentials point to the intended instance/data; where form submissions land.
 - Booking currently via CTA + MAX messenger + form → Telegram; no online scheduling system inferred.
 - Open: whether the current logo tint (#54758B filter) is visually acceptable — user asked to verify and adjust if too dark/pale.
