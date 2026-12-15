@@ -238,6 +238,22 @@ function ThankYouPage({ onBack }: { onBack: () => void }) {
 function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isThankYou] = useState<boolean>(isThankYouEntry);
+  const [showActionBar, setShowActionBar] = useState(false);
+
+  useEffect(() => {
+    const updateActionBarVisibility = (): void => {
+      const trigger = document.getElementById('uznaete-sebya');
+      setShowActionBar(Boolean(trigger) && trigger!.getBoundingClientRect().top <= window.innerHeight * 0.7);
+    };
+
+    updateActionBarVisibility();
+    window.addEventListener('scroll', updateActionBarVisibility, { passive: true });
+    window.addEventListener('resize', updateActionBarVisibility);
+    return () => {
+      window.removeEventListener('scroll', updateActionBarVisibility);
+      window.removeEventListener('resize', updateActionBarVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     const scrollToHashTarget = (): void => {
@@ -464,7 +480,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
         Записаться на консультацию
         <ArrowRight size={17} strokeWidth={1.8} />
       </button>
-      <div className={`mobile-action-bar${isFormOpen ? ' is-hidden' : ''}`} aria-hidden={isFormOpen}>
+      <div className={`mobile-action-bar${isFormOpen || !showActionBar ? ' is-hidden' : ''}`} aria-hidden={isFormOpen || !showActionBar}>
         <button className="mobile-bar-booking" type="button" onClick={openForm}>
           Записаться на консультацию
         </button>
