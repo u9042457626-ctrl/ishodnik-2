@@ -18,8 +18,8 @@ const contactMethodLabels: Record<NotificationPayload['contactMethod'], string> 
   call: 'Звонок',
 };
 
-const LEAD_SOURCE = '4 Психолог после измены лендинг';
-const LEAD_PAGE_URL = 'https://prostranstvo-izmena.bolt.host';
+const LEAD_SOURCE = 'Психолог при тревоге лендинг';
+const LEAD_PAGE_URL = 'https://prostranstvo-trevoga.bolt.host';
 
 const MONTH_NAMES = [
   'января',

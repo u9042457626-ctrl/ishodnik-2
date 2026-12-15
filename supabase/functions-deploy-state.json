@@ -1,9 +1,9 @@
 {
-  "projectId": "73644645",
+  "projectId": "73694727",
   "functions": {
     "send-telegram-notification": {
       "hasChanged": false,
-      "hash": "b647cc771683bf927e32f5c80275c400074c5fac8f619dbe64bf3adc65f1ffe3"
+      "hash": "daa51210b0e046d6ff8c8cc6c6ce234d696f1ac01dbe7d3efb4fbea13558d013"
     }
   }
 }
