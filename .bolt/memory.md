@@ -25,13 +25,13 @@
 - TZ-driven theme swaps: keep structure/layout/adaptation intact; change only copy, colors, photos. Never alter code/design/text without reporting causes first — no silent fixes.
 - Supabase requires env vars (URL, key) in `.env` — never store actual credentials in memory. Past issue: `supabaseUrl is required` when dev server started before `.env` existed; fixed by touching `.env` to restart server.
 - Lead flow: form submit → saved to DB + Supabase edge function sends Telegram notification with fields: имя, телефон, способ связи, комментарий, дата/время (Москва), страница.
-- Telegram notification format is fixed per user spec: emoji-headed blocks (🔔 Новая заявка / 📍 Источник / 👤 Имя / 📱 Телефон / 💬 Способ связи / 📝 Комментарий / 📅 Дата и время / 🔗 Страница). Source string: «5 Психолог при тревоге лендинг» (numbered prefix mirrors sibling template's «4 Психолог после измены лендинг»). Page field: https://prostranstvo-trevoga.bolt.host.
+- Telegram notification format is fixed per user spec: emoji-headed blocks (🔔 Новая заявка / 📍 Источник / 👤 Имя / 📱 Телефон / 💬 Способ связи / 📝 Комментарий / 📅 Дата и время / 🔗 Страница). Source string (corrected by user): «6 Психолог при тревоге лендинг» — edge function updated and redeployed with this value. Numbered prefix scheme: sibling template uses «4 Психолог после измены лендинг»; user corrections to source numbering override earlier stated values. Page field: https://prostranstvo-trevoga.bolt.host.
 - Secrets handling: user has previously exposed `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` values in chat — never store or repeat them; route all secrets through Bolt Secrets UI (database icon → Secrets) only; advise revoking exposed bot tokens via @BotFather.
 - Never accept or persist secret values from chat into memory or project files.
 
 ## Open questions & assumptions
 
-- Pending: user must add `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` via Bolt Secrets, then send a test form submission to verify end-to-end delivery through the deployed edge function in the new format.
+- Pending: user must add `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` via Bolt Secrets, then send a test form submission to verify end-to-end delivery through the redeployed edge function (source now «6 …»).
 - Pending: whether the exposed bot token was revoked via @BotFather; if so, new token must be added to Secrets.
 - Unknown: whether Supabase credentials point to the intended instance; where form submissions land.
 - Booking currently via CTA + MAX messenger + form → Telegram; no online scheduling system inferred.
