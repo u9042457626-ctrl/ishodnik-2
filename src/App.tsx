@@ -403,7 +403,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               <h2>Пространство<br />психологии</h2>
               <p>Мы помогаем людям получать психологическую поддержку, когда становится трудно самостоятельно справляться со своими переживаниями.</p>
               <p>Здесь вы можете открыто говорить о своих страхах, мыслях и чувствах, не боясь осуждения.</p>
-              <p className="about-important-title">Что важно в нашей работе</p>
+              <p className="about-important-title" id="chto-vazhno">Что важно в нашей работе</p>
               <ul className="about-list">
                 <li>Индивидуальный подбор психолога под вашу ситуацию.</li>
                 <li>Конфиденциальность консультаций.</li>
@@ -426,7 +426,7 @@ function App({ isThankYouEntry = false }: { isThankYouEntry?: boolean }) {
               </div>
               <BookingButton onOpen={openForm} />
             </div>
-            <div className="guarantee">
+            <div className="guarantee" id="garantiya">
               <ShieldCheck size={18} />
               <div><strong>Гарантия возврата денег</strong><span>Если после консультации вы почувствуете, что она не была для вас полезной, мы вернём стоимость консультации.</span></div>
             </div>
