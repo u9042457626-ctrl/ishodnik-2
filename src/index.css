@@ -191,7 +191,8 @@ h3 { color: var(--lavender-900); }
   .hero-lead { font-size: 18px; }
   .hero-list { font-size: 16px; }
   .section-heading > p:last-child { font-size: 17px; }
-  .pain-card p { font-size: 18px; }
+  .pain-card { min-height: 0; }
+  .pain-card p { font-size: 18px; max-width: none; }
   .pain-grid { grid-template-columns: 1fr; }
   .section-footnote { font-size: 17px; }
   .reason-copy { font-size: 19px; }
