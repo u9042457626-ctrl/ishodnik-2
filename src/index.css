@@ -219,6 +219,14 @@ h3 { color: var(--lavender-900); }
 
 @media (max-width: 860px) {
   .shell, .narrow-shell { width: min(100% - 40px, 620px); }
+  .hero-lead { font-size: 17px; }
+  .section-heading > p:last-child { font-size: 16px; }
+  .pain-card p { font-size: 17px; }
+  .reason-copy { font-size: 18px; }
+  .support-row { font-size: 18px; }
+  .process-card p { font-size: 16px; }
+  .about-copy > p:not(.eyebrow) { font-size: 18px; }
+  .booking-card p { font-size: 16px; }
   .hero { padding-top: 55px; }
   .hero-grid, .about-grid, .closing-grid { grid-template-columns: 1fr; gap: 48px; }
   .hero-copy, .closing-copy { padding-left: 0; }
@@ -243,7 +251,7 @@ h3 { color: var(--lavender-900); }
   .hero { min-height: auto; padding: 48px 0 72px; }
   h1 { margin-bottom: 18px; font-size: 36px; line-height: 1.08; }
   h2 { margin-bottom: 16px; font-size: 32px; line-height: 1.1; }
-  .hero-lead { margin-bottom: 20px; font-size: 14px; line-height: 1.7; }
+  .hero-lead { margin-bottom: 20px; font-size: 15.5px; line-height: 1.7; }
   .button { min-height: 38px; gap: 9px; padding: 0 16px; font-size: 12px; }
   .hero-frame { height: 300px; border-radius: 0 0 55px 0; }
   .hero-visual { padding-right: 14px; }
@@ -252,34 +260,34 @@ h3 { color: var(--lavender-900); }
   body { padding-bottom: 76px; }
   .section { padding: 70px 0; }
   .section-heading { margin-bottom: 31px; }
-  .section-heading > p:last-child { font-size: 15px; line-height: 1.7; }
+  .section-heading > p:last-child { font-size: 16px; line-height: 1.7; }
   .pain-section { padding-top: 63px; padding-bottom: 72px; }
   .pain-grid { grid-template-columns: 1fr; }
   .pain-card { min-height: 76px; padding: 15px; }
-  .pain-card p { font-size: 15.5px; }
+  .pain-card p { font-size: 16.5px; }
   .reason-section { min-height: 0; }
-  .reason-copy { font-size: 16px; }
+  .reason-copy { font-size: 17px; }
   .support-section { padding-top: 68px; padding-bottom: 75px; }
-  .support-row { grid-template-columns: 24px 1fr; padding: 11px 9px; font-size: 15px; }
+  .support-row { grid-template-columns: 24px 1fr; padding: 11px 9px; font-size: 16.5px; }
   .support-row:hover { padding-left: 14px; }
   .process-section { padding-top: 70px; padding-bottom: 72px; }
   .process-grid { grid-template-columns: 1fr; }
   .process-card { min-height: 0; padding: 17px 14px 20px; }
   .process-topline { margin-bottom: 25px; }
   .process-card h3 { font-size: 15px; }
-  .process-card p { font-size: 14.5px; }
+  .process-card p { font-size: 15.5px; }
   .about-section { padding-top: 72px; padding-bottom: 78px; }
   .about-frame { height: 275px; box-shadow: -10px 12px 0 var(--lavender-100); }
   .about-copy h2 { font-size: 32px; }
-  .about-copy > p:not(.eyebrow) { font-size: 15px; }
-  .about-list { font-size: 14px; }
+  .about-copy > p:not(.eyebrow) { font-size: 16px; }
+  .about-list { font-size: 15px; }
   .price-section { padding: 59px 0 58px; }
   .price-card { padding: 29px 22px 26px; }
   .price { font-size: 42px; }
   .booking-section { padding-top: 70px; padding-bottom: 78px; }
   .booking-grid { grid-template-columns: 1fr; }
   .booking-card { min-height: 130px; padding: 18px 18px; }
-  .booking-card p { font-size: 14.5px; }
+  .booking-card p { font-size: 15.5px; }
   .booking-number { margin-bottom: 18px; }
   .closing-section { padding: 70px 0 68px; }
   .closing-copy h2 { font-size: 32px; }
@@ -329,14 +337,14 @@ h3 { color: var(--lavender-900); }
   .modal-backdrop { padding: 10px 10px 24px; }
   .contact-modal { padding: 58px 18px 24px; }
   .contact-modal h2 { padding-right: 40px; font-size: 30px; }
-  .modal-intro { font-size: 14px; }
+  .modal-intro { font-size: 15px; }
   .contact-fieldset legend, .form-label { font-size: 12px; }
   .contact-method { min-height: 50px; font-size: 13px; }
   .contact-modal input, .contact-modal textarea { font-size: 16px; }
   .thank-you-page { padding: 16px; }
   .thank-you-card { padding: 40px 22px; }
   .thank-you-card h1 { font-size: 36px; }
-  .thank-you-card > p:not(.eyebrow) { font-size: 14px; }
+  .thank-you-card > p:not(.eyebrow) { font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
